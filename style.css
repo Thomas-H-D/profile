@@ -1,0 +1,704 @@
+/* We start with the layout for the smallest screen - there isn't much space and we can't have
+and css-tricks or animations. That comes later as the screen gets progressively bigger */
+
+@media (max-width: 600px) {
+
+  /* General layout */
+
+  body {
+    background-color: rgb(156, 175, 136);
+    font-family: "Nunito", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    text-align: center;
+  }
+
+  .container {
+    background-color: rgba(255,255,255,.8);
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
+    margin: 10px auto;
+    padding: 18px;
+    width: 90%; /* we make the .container fit almost all the screen, fitting in as necessary */
+  }
+
+  .container p {
+    text-align: left;
+  }
+
+  h1 {
+    font-size: 130%;
+    text-shadow: 2px 2px 6px rgba(0,0,0,.5);
+  }
+
+  h2 {
+    font-size: 110%;
+  }
+
+  h3 {
+    font-size: 100%;
+  }
+
+  h1, h2, h3 {
+    font-family: "Metamorphous", serif;
+    font-style: normal;
+    font-weight: 400;
+    text-align: center;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  /* Div-based section layout */
+
+  .card {
+    border-radius: 12px;
+    background-color: rgb(255, 255, 255);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    border: 1px solid #e0e0e0;
+    margin: 5px auto; /* make the margins small to reflect the smaller screen */
+    padding: 10px; /* make the padding small for the same reason */
+    text-align: center;
+    width: 90%; /* fit the div-cards so that they scale with the .container */
+  }
+
+  .card:last-child {
+    margin: 0 auto;
+    width: 150px;
+  }
+
+  /* Image layouts and effects */
+
+  img.profile-photo {
+    display: inline-block;
+    margin-top: 15px;
+    width: 150px;
+  }
+
+  .circle-photo {
+    border-radius: 50%;
+  }
+
+  img.stock-photo {
+    border: thin solid black;
+    height: 200px;
+    width: 300px;
+  }
+
+  .toggle-image-off-on {
+    display: none; /* because of the small screen, we remove one image */
+  }
+
+  /* Image caption slide-in effect */
+
+  .image-container {
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    height: 200px;
+    margin: 0 auto;
+    width: 300px;
+  }
+
+  .caption-overlay {
+    display: none; /* the caption is hidden at the screen size */
+  }
+
+  /* Social Media list layout and effects */
+
+  .list-inline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+  }
+
+  .list-inline li {
+    display: inline-block;
+  }
+
+  .list-inline li i {
+    color:rgb(108, 93, 194);
+    font-size: 35px;
+    margin: 10px;
+  }
+
+  /* Button layout and effects */
+
+  .btn-blue {
+    background-color: rgb(108, 93, 194);
+    border-radius: 4px;
+    color: white;
+    display: block;
+    margin: 20px auto;
+    padding: 8px 16px;
+    position: relative; /* button must be non-statically positioned for the effect to work */
+    text-decoration: none;
+    transition: background-color 0.4s ease, transform 0.2s ease-in-out, box-shadow 0.1s; /* animate at different speeds, just for fun */
+    width: 200px;
+  }
+
+  .btn-push {
+    box-shadow: 0 5px #666;
+  }
+
+  .btn-push:active {
+    background-color: #3e8e41; /* change the button's color for the brief moment in mid-click*/
+    box-shadow: 0 2px #666; /* a thin shadow to create illusion that the button is being pushed down */
+    transform: translateY(5px); /* moves the button down, mimicing a physical push*/
+  }
+
+  .extra-text-for-large-screens {
+    display: none; /*we remove joke-texts that don't make sense without their corresponding images */
+  }
+}
+
+/* On screens smaller than about 900px (so tablets, basically).
+We need to drop the interactive stuff, because :hover behaves poorly on touch screens */
+
+@media (min-width: 600px) and (max-width: 900px) {
+
+  /* Opening animation is introduced, but in a scaled down version */
+
+  @keyframes pictureSpin {
+    from {
+      transform: rotate(0deg) scale(0.5);
+      }
+    to {
+      transform: rotate(360deg) scale(1);
+    }
+  }
+
+  .pictureSpin {
+    animation: pictureSpin .5s ease-out forwards; /* the animation is short and snappy */
+  }
+
+  .profile-picture-container {
+    height: 150px;
+    margin: auto;
+    overflow: hidden;
+    text-align: center;
+      transition: transform 0.4s ease;
+  }
+
+  /* General layout */
+
+  body {
+    background-attachment: fixed;
+    background-image: url(images/dinosaurs-hires.png); /* we introduce the background-image at this screen size */
+    background-position: center;
+    background-size: contain;
+    font-family: "Nunito", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    text-align: center;
+  }
+
+  .container {
+    animation: contentFadeIn 1s ease-out;
+    background-color: rgba(255,255,255,.8);
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.5);
+    margin: 15px auto;
+    padding: 25px;
+    width: 90%;
+  }
+
+  .container p {
+    text-align: left;
+  }
+
+  h1 {
+    font-size: 150%;
+  }
+
+  h2 {
+    font-size: 130%;
+    margin-bottom: -15px;
+    margin-top: 10px;
+  }
+
+  h3 {
+    font-size: 110%;
+    margin-bottom: -15px;
+    margin-top: 10px;
+  }
+
+  h1, h2, h3 {
+    font-family: "Metamorphous", serif;
+    font-style: normal;
+    font-weight: 400;
+    text-align: center;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  .extra-letter-space {
+    letter-spacing: 2px;
+  }
+
+  /* Div-based section layout */
+
+  .card {
+    border-radius: 12px;
+    background-color: rgb(255, 255, 255);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    border: 1px solid #e0e0e0;
+    margin: 5px auto; /* make the margins small to reflect the smaller screen */
+    padding: 10px; /* make the padding small for the same reason */
+    text-align: center;
+    width: 90%; /* fit the div-cards so that they scale with the .container */
+  }
+
+  .card:last-child {
+    margin: 0 auto;
+    width: 150px;
+  }
+
+  /* Create the large first letter */
+
+  .card p:first-letter {
+    display: block;
+    font-size: 150%;
+    text-shadow: 4px 4px 15px rgba(0, 0, 0, 0);
+  }
+
+  /* ::before and ::after image effects on h2 + h3 introduced here */
+
+  h2::before, h3::before {
+    background-image: url('images/mini-t-rex.jpg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    content: "";
+    display: inline-block;
+    height: 40px;
+    margin-right: 3px;
+    vertical-align: middle;
+    width: 40px;
+  }
+
+  h2::after, h3::after {
+    background-image: url('images/mini-t-rex.jpg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    content: "";
+    display: inline-block;
+    height: 40px;
+    margin-left: 3px;
+    vertical-align: middle;
+    width: 40px;
+  }
+
+  /* Image layouts and effects */
+
+  img.profile-photo {
+    display: inline-block;
+    margin-top: 15px;
+    width: 150px;
+  }
+
+  .circle-photo {
+    border-radius: 50%;
+  }
+
+  img.stock-photo {
+    border: thin solid black;
+    height: 200px;
+    width: 300px;
+  }
+
+  .toggle-image-off-on {
+    display: inline; /* we introduce both images now, but the cool image-flip will have to wait until full screen mode */
+  }
+
+  /* Image caption slide-in effect */
+
+  .image-container {
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    height: 200px;
+    margin: 0 auto;
+    position: relative; /* this is necessary to absolutely position the captoin span */
+    width: 300px;
+  }
+
+  .caption-overlay {
+    position: absolute; /*now we just let the caption sit statically inside the image */
+    left: 0;
+    bottom: 0;
+    height: 15px;
+    width: 100%;
+    padding: 5px 0;
+    background-color: rgba(255, 255, 255, .8);
+    color: rgb(0, 0, 0);
+    text-align: center;
+  }
+
+  /* Social Media list layout and effects */
+
+  .list-inline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+  }
+
+  .list-inline li {
+    display: inline-block;
+  }
+
+  .list-inline li i {
+    color:rgb(108, 93, 194);
+    font-size: 35px;
+    margin: 10px;
+  }
+
+  /* Button layout and effects */
+
+  .btn-blue {
+    background-color: rgb(108, 93, 194);
+    border-radius: 4px;
+    color: white;
+    display: block;
+    margin: 20px auto;
+    padding: 8px 16px;
+    position: relative; /* button must be non-statically positioned for the effect to work */
+    text-decoration: none;
+    transition: background-color 0.4s ease, transform 0.2s ease-in-out, box-shadow 0.1s; /* animate at different speeds, just for fun */
+    width: 300px;
+  }
+
+  .btn-blue:hover {
+    background-color: rgb(124, 201, 226);
+    transform: translateY(-5px) translateX(-5px); /* make it look like the button is coming out to meet you */
+  }
+
+  .btn-push {
+    box-shadow: 0 5px #666;
+    transition: all 0.1s;
+  }
+
+  .btn-push:active {
+    background-color: #3e8e41; /* change the button's color for the brief moment in mid-click*/
+    box-shadow: 0 2px #666; /* a thin shadow to create illusion that the button is being pushed down */
+    transform: translateY(5px); /* moves the button down, mimicing a physical push*/
+  }
+
+  .extra-text-for-large-screens {
+    display: none;
+  }
+}
+
+/* This is the full screen experience - here we can have some fun with full animations,
+all the images and css-tricks! */
+
+@media (min-width: 900px) {
+
+  /* Opening animation in full */
+
+  @keyframes contentFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pictureSpin {
+    from {
+      transform: translateX(800px) rotate(0deg) scale(0.5);
+      }
+    50% {
+      transform: translateX(0) rotate(1080deg) scale(0.5);
+    }
+    to {
+      transform: translateX(0) rotate(720deg) scale(1);
+    }
+  }
+
+  .pictureSpin {
+    animation: pictureSpin 3s ease-out forwards; /* activates the picture-spin animation */
+  }
+
+  .profile-picture-container {
+    height: 150px;
+    margin: auto;
+    overflow: hidden; /* hides the animation until it gets to the container */
+    text-align: center;
+      transition: transform 0.4s ease; /* this is for the slight-rotate-on-hover effect seen under 'photo effects' below */
+  }
+
+  /* General layout */
+
+  body {
+    background-attachment: fixed;
+    background-image: url(images/dinosaurs-hires.png);
+    background-position: center;
+    background-size: contain;
+    font-family: "Nunito", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    text-align: center;
+  }
+
+  .container {
+    animation: contentFadeIn 1s ease-out; /* activates the opening animation */
+    background-color: rgba(255,255,255,.8);
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.5);
+    margin: 15px auto;
+    padding: 25px;
+    width: 600px; /* the .container is given it's full width */
+  }
+
+  .container p {
+    text-align: left;
+  }
+
+  h1 {
+    font-size: 150%;
+  }
+
+  h2 {
+    font-size: 130%;
+    margin-bottom: -15px;
+    margin-top: 0;
+  }
+
+  h3 {
+    font-size: 110%;
+    margin-bottom: -15px;
+    margin-top: 0;
+  }
+
+  h1, h2, h3 {
+    font-family: "Metamorphous", serif;
+    font-style: normal;
+    font-weight: 400;
+    text-align: center;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  .extra-letter-space {
+    letter-spacing: 2px;
+  }
+
+  /* Div-based section layout */
+
+  .card {
+    border-radius: 12px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    border: 1px solid #e0e0e0;
+    margin: 20px auto;
+    padding: 20px;
+    text-align: center;
+    width: 550px;
+  }
+
+  .card:last-child {
+    margin: 0 auto;
+    width: 150px;
+  }
+
+  /* Create the large first letter */
+
+  .card p:first-letter {
+    display: block;
+    font-size: 150%;
+    text-shadow: 4px 4px 15px rgba(0, 0, 0, 0);
+  }
+
+  /* ::before and ::after image effects on h2 + h3 */
+
+  h2::before, h3::before {
+    background-image: url('images/mini-t-rex.jpg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    content: "";
+    display: inline-block;
+    height: 40px;
+    margin-right: 3px;
+    vertical-align: middle;
+    width: 40px;
+  }
+
+  h2::after, h3::after {
+    background-image: url('images/mini-t-rex.jpg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    content: "";
+    display: inline-block;
+    height: 40px;
+    margin-left: 3px;
+    vertical-align: middle;
+    width: 40px;
+  }
+
+  /* Image layouts and effects */
+
+  img.profile-photo {
+    display: inline-block; /* this ensures the image centers during the opening animation */
+    margin-top: 15px;
+    width: 150px;
+  }
+
+  .circle-photo {
+    border-radius: 50%;
+  }
+
+  img.stock-photo {
+    border: thin solid black;
+    height: 200px;
+    width: 300px;
+  }
+
+  .profile-picture-container:hover {
+    transform: rotate(-8deg) scale(1.05); /* to make the profile picture tilt, we need to tilt its container */
+  }
+
+  /* Image caption slide-in effect */
+
+  .image-container {
+    position: relative;
+    width: 300px; /* we need to give the container a width and a height in order to hide the caption-banner */
+    height: 200px;
+    margin: 0 auto;
+    overflow: hidden; /* renders the caption banner invisible as long as it is outside the container */
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  .image-container img {
+    border: none; /* removes the border on the stock image, because it doesn't work well with the image-container */
+  }
+
+  .caption-overlay {
+    position: absolute;
+    left: -300px; /* hides the caption completely to the left of the container */
+    bottom: 0; /* aligns the caption at the bottom of the container */
+    width: 100%;
+    padding: 5px 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: #ffffff;
+    text-align: center;
+    transition: left 0.4s ease-in-out; /* this creates the slide-in animation */
+  }
+
+  .image-container:hover .caption-overlay {
+    left: 0; /* pull the image in so that it fits in exactly in the bottom left corner of the image */
+  }
+
+  /* Card flip described here */
+
+  .flip-card {
+    height: 200px;
+    margin: 0 auto;
+    perspective: 1000px; /* creates 3D-effect of flip */
+    width: 300px;
+  }
+
+  .flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .flip-card-front, .flip-card-back {
+    backface-visibility: hidden; /* techinically not needed, because both sides of the card-flip is an image */
+    height: 100%;
+    position: absolute;
+    -webkit-backface-visibility: hidden; /* Safari doesn't support backface-visibility without this */
+    width: 100%;
+  }
+
+  .flip-card-back {
+    transform: rotateY(180deg);
+  }
+
+  .flip-card-inner {
+    position: relative; /* image must be non-statically positioned for the effect to work */
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s;
+    transform-style: preserve-3d; /* creates 3D-effect of flip */
+  }
+
+  /* Social Media list layout and effects */
+
+  .list-inline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+  }
+
+  .list-inline li {
+    display: inline-block; /* stop the list items from each sitting on their own lines */
+  }
+
+  .list-inline li i {
+    color:rgb(108, 93, 194);
+    font-size: 35px;
+    margin: 10px;
+  }
+
+  .list-inline:hover li {
+    opacity: .5; /* make the social media icons dim when a different one is hovered over */
+  }
+
+  .list-inline li:hover {
+    opacity: 1; /* make the social media icons light up when hovered over */
+  }
+
+  /* Button layout and effects */
+
+  .btn-blue {
+    background-color: rgb(108, 93, 194);
+    border-radius: 4px;
+    color: white;
+    display: block;
+    margin: 20px auto;
+    padding: 8px 16px;
+    position: relative; /* button must be non-statically positioned for the effect to work */
+    text-decoration: none;
+    transition: background-color 0.4s ease, transform 0.2s ease-in-out, box-shadow 0.1s; /* animate at different speeds, just for fun */
+    width: 300px;
+  }
+
+  .btn-blue:hover {
+    background-color: rgb(124, 201, 226);
+    transform: translateY(-5px) translateX(-5px); /* make it look like the button is coming out to meet you */
+  }
+
+  .btn-push {
+    box-shadow: 0 5px #666;
+    transition: all 0.1s;
+  }
+
+  .btn-push:active {
+    background-color: #3e8e41; /* change the button's color for the brief moment in mid-click*/
+    box-shadow: 0 2px #666; /* a thin shadow to create illusion that the button is being pushed down */
+    transform: translateY(5px); /* moves the button down, mimicing a physical push*/
+  }
+
+  /* Fun with mouse-highlighted text-selection */
+
+  ::selection {
+    background-color: rgb(124, 201, 226);
+    color: rgb(0, 0, 0);
+}
+  .extra-text-for-large-screens {
+    display: inline; /* full texts are put back in, as the images now support them */
+  }
+}
